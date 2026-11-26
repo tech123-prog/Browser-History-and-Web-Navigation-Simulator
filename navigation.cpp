@@ -125,3 +125,41 @@ void BrowserSimulator::goForward() {
 
     cout << "Moved forward to: " << current->url << endl;
 }
+
+// Display complete browsing history
+string BrowserSimulator::getHistory() {
+
+    string result = "[";
+    bool first = true;
+
+    Page* temp = head;
+
+    while (temp != nullptr) {
+
+        if (!first) {
+            result += ",";
+        }
+
+        int duration = temp->duration;
+
+        // Include live duration of current page
+        if (temp == current) {
+            duration = currentElapsed();
+        }
+
+        result += "{";
+        result += "\"url\":\"" + escapeJSON(temp->url) + "\",";
+        result += "\"category\":\"" + escapeJSON(temp->category) + "\",";
+        result += "\"duration\":" + to_string(duration);
+        result += "}";
+
+        first = false;
+
+        // Move to next node
+        temp = temp->next;
+    }
+
+    result += "]";
+
+    return result;
+}

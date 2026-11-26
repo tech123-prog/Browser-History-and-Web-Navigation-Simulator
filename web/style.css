@@ -77,3 +77,23 @@ li {
     color: #5143ac;
     font-weight: bold;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #6759c9;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f3f4f8;
+}

@@ -168,6 +168,9 @@ string handleRequest(BrowserSimulator& browser, string request) {
     if (route == "/state") {
         return browser.getState();
     }
+    if (route == "/history") {
+    return browser.getHistory();
+}
 
 if (route == "/visit") {
     string url = getParameter(query, "url");

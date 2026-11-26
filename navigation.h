@@ -56,6 +56,7 @@ public:
     // Search and state
     string search(string keyword);
     string getState();
+    string getHistory();
 };
 
 #endif

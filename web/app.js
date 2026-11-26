@@ -178,6 +178,48 @@ async function checkLimit() {
     }
 }
 
+// Display complete browsing history
+async function loadHistory() {
+
+    const history = await request("/history");
+
+    if (!history) return;
+
+    const table = document.getElementById("history-body");
+
+    table.innerHTML = "";
+
+    if (history.length === 0) {
+        table.innerHTML =
+            "<tr><td colspan='4'>No browsing history available.</td></tr>";
+        return;
+    }
+
+    history.forEach((page, index) => {
+
+        const row = document.createElement("tr");
+
+        const duration = Math.floor(page.duration);
+
+        const minutes = Math.floor(duration / 60);
+        const seconds = duration % 60;
+
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td></td>
+            <td></td>
+            <td>${minutes} min ${seconds} sec</td>
+        `;
+
+        row.cells[1].textContent = page.url;
+        row.cells[2].textContent = page.category;
+
+        table.appendChild(row);
+    });
+
+    showMessage("Complete browsing history displayed.");
+}
+
 
 
 refresh();

@@ -34,11 +34,29 @@
             <h2>Current Website</h2>
             <p id="current">No website visited yet.</p>
         </div>
-
         <div class="card">
             <h2>Recent Websites (Queue)</h2>
             <ul id="recent"></ul>
         </div>
+<div class="card">
+    <h2>Complete Browsing History (Doubly Linked List)</h2>
+
+    <button onclick="loadHistory()">View Full History</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Website</th>
+                <th>Category</th>
+                <th>Duration</th>
+            </tr>
+        </thead>
+
+        <tbody id="history-body"></tbody>
+    </table>
+</div>
+        
 
         <div class="card">
             <h2>Visit Frequency (Hash Map)</h2>
