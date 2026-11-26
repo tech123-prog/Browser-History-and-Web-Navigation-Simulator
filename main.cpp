@@ -169,18 +169,17 @@ string handleRequest(BrowserSimulator& browser, string request) {
         return browser.getState();
     }
 
-    if (route == "/visit") {
-        string url = getParameter(query, "url");
-        string category = getParameter(query, "category");
+if (route == "/visit") {
+    string url = getParameter(query, "url");
+    string category = getParameter(query, "category");
 
-        if (url.empty() || category.empty())
-            return "{\"error\":\"URL and category are required\"}";
+    if (url.empty() || category.empty())
+        return "{\"error\":\"URL and category are required\"}";
 
-        browser.visit(url, category);
-        browser.addRecent(url);
+    browser.visit(url, category);
 
-        return browser.getState();
-    }
+    return browser.getState();
+}
 
     if (route == "/back") {
         browser.goBack();

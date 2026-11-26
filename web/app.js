@@ -146,8 +146,8 @@ async function setLimit() {
     }
 }
 
-async function checkLimit() {
-    let limitTriggered = false;
+
+let limitTriggered = false;
 
 async function checkLimit() {
     if (limitTriggered) return;
@@ -173,7 +173,7 @@ async function checkLimit() {
         }, 1000);
     }
 }
-}
+
 
 refresh();
 setInterval(checkLimit, 5000);
