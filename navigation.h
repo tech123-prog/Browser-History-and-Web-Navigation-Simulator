@@ -23,6 +23,7 @@ private:
     unordered_map<string, string> websiteCategory;
     unordered_map<string, int> visitFrequency;
     unordered_map<string, int> timeLimit;
+    unordered_set<string> blockedWebsites;
 
     // Helper functions
     void stopTimer(Page* page);
@@ -47,6 +48,7 @@ public:
     // Time limit functions
     void setWebsiteLimit(string url, int minutes);
     bool checkTimeLimit(string url);
+    bool isBlocked(string url);
 
     // Category functions
     unordered_map<string, int> getCategoryDistribution();

@@ -175,7 +175,9 @@ if (route == "/visit") {
 
     if (url.empty() || category.empty())
         return "{\"error\":\"URL and category are required\"}";
-
+    if (browser.isBlocked(url)) {
+    return "{\"error\":\"Time limit exceeded! This website is blocked until the simulator restarts.\"}";
+}
     browser.visit(url, category);
 
     return browser.getState();

@@ -150,6 +150,7 @@ async function setLimit() {
 let limitTriggered = false;
 
 async function checkLimit() {
+
     if (limitTriggered) return;
 
     const url = document.getElementById("current").textContent;
@@ -161,9 +162,12 @@ async function checkLimit() {
     );
 
     if (result && result.exceeded) {
+
         limitTriggered = true;
 
-        showMessage("Time limit exceeded! Returning to previous page.");
+        showMessage(
+            "Time limit exceeded! Website blocked until restart."
+        );
 
         const data = await request("/back");
         updatePage(data);
@@ -173,6 +177,7 @@ async function checkLimit() {
         }, 1000);
     }
 }
+
 
 
 refresh();
