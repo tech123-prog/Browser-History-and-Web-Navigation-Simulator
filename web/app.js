@@ -141,7 +141,7 @@ async function setLimit() {
 
     if (result) {
         document.getElementById("limit-result").textContent =
-            "Time limit saved in C++.";
+            "Time limit saved";
         showMessage("Time limit saved.");
     }
 }
