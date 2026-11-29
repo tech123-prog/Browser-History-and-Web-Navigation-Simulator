@@ -261,7 +261,10 @@ int main() {
 
     sockaddr_in address{};
     address.sin_family = AF_INET;
-    address.sin_port = htons(8080);
+    const char* portEnv = getenv("PORT");
+int port = portEnv ? atoi(portEnv) : 8080;
+
+address.sin_port = htons(port);
     address.sin_addr.s_addr = INADDR_ANY;
 
     if (bind(server, (sockaddr*)&address, sizeof(address)) < 0) {
