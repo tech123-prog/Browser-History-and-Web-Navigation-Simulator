@@ -26,17 +26,43 @@ function showMessage(message) {
 function updatePage(data) {
     if (!data) return;
 
-    document.getElementById("current").textContent =
-        data.currentWebsite || "No website visited yet.";
+    const current = document.getElementById("current");
+current.innerHTML = "";
+
+if (data.currentWebsite) {
+    const link = document.createElement("a");
+
+    link.href = getWebsiteURL(data.currentWebsite);
+    link.textContent = data.currentWebsite;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    current.appendChild(link);
+} else {
+    current.textContent = "No website visited yet.";
+}
 
     const recent = document.getElementById("recent");
     recent.innerHTML = "";
+function getWebsiteURL(url) {
+    if (!/^https?:\/\//i.test(url)) {
+        return "https://" + url;
+    }
 
-    data.recentWebsites.forEach(url => {
-        const li = document.createElement("li");
-        li.textContent = url;
-        recent.appendChild(li);
-    });
+    return url;
+}
+  data.recentWebsites.forEach(url => {
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+
+    link.href = getWebsiteURL(url);
+    link.textContent = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    li.appendChild(link);
+    recent.appendChild(li);
+});
 
     const visits = document.getElementById("visits");
     visits.innerHTML = "";
@@ -120,7 +146,14 @@ async function searchWebsite() {
 
     results.forEach(item => {
         const li = document.createElement("li");
-        li.textContent = item.url + " (" + item.visits + " visits)";
+        const link = document.createElement("a");
+link.href = getWebsiteURL(item.url);
+link.textContent = item.url;
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+
+li.appendChild(link);
+li.append(" (" + item.visits + " visits)");
         list.appendChild(li);
     });
 }
@@ -211,7 +244,13 @@ async function loadHistory() {
             <td>${minutes} min ${seconds} sec</td>
         `;
 
-        row.cells[1].textContent = page.url;
+        const link = document.createElement("a");
+link.href = getWebsiteURL(page.url);
+link.textContent = page.url;
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+
+row.cells[1].appendChild(link);
         row.cells[2].textContent = page.category;
 
         table.appendChild(row);
